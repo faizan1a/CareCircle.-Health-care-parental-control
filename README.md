@@ -149,3 +149,125 @@ CareCircle/
 ├── build.gradle.kts
 ├── settings.gradle.kts
 └── README.md
+```
+
+- **Child Application:** Camera-based monitoring, application usage tracking, and screen-sharing functionality.
+- **Parent Application:** Supervision dashboard, remote controls, notifications, and live screen viewing.
+
+---
+
+## 🚀 7. Setup & Installation
+
+### 📋 Prerequisites
+
+- Android Studio
+- Android SDK
+- Compatible JDK and Gradle configuration
+- Android 10 (API 29) or newer recommended
+- A Firebase project
+
+### 1️⃣ Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/faizan1a/CareCircle.-Health-care-parental-control.git
+```
+
+### 2️⃣ Step 2: Firebase Configuration
+
+> ⚠️ **Security Note:** Firebase configuration files are excluded from this public repository for security.
+
+1. Create a Firebase project.
+2. Register the two Android applications using their actual package names.
+3. Enable **Firebase Authentication**.
+4. Configure **Cloud Firestore**.
+5. Enable **Firebase Cloud Messaging**.
+6. Add the required `google-services.json` files to the appropriate Android application modules.
+
+### 3️⃣ Step 3: Build & Run
+
+1. Open the project in Android Studio.
+2. Allow Gradle synchronization to complete.
+3. Verify Firebase configuration.
+4. Connect compatible Android devices.
+5. Build and run the applications.
+
+---
+
+## ⚠️ 8. Known Technical Limitations
+
+The development and testing process identified several limitations that provide opportunities for further investigation:
+
+1. **🔋 Continuous Camera Operation:** The current monitoring implementation uses continuous camera processing without adaptive frame-rate or duty-cycle control. Its energy consumption has not yet been systematically measured.
+2. **📏 Approximate Viewing-Proximity Estimation:** Face bounding-box width is used as a proxy for viewing proximity. The current implementation does not provide calibrated real-world distance measurements and may vary across devices and camera configurations.
+3. **👁️ Basic Blink Detection:** Eye-state probabilities are used for blink-related reminders. A dedicated blink-event detection approach, such as EAR-based temporal analysis, has not yet been implemented.
+4. **💡 Environmental Sensitivity:** Face and eye detection performance may be affected by poor lighting, facial occlusion, glasses, and camera positioning.
+5. **🔒 Privacy & Connectivity:** Cloud synchronization and remote screen supervision require network connectivity. Continuous camera access and screen sharing also require careful consideration of user consent, data protection, and privacy.
+
+---
+
+## 🔬 9. Proposed Future Research Direction
+
+### Fatigue-Aware Adaptive Camera Sampling for Energy-Efficient and Privacy-Preserving Visual Monitoring
+
+Building upon the CareCircle project, a proposed research direction is to investigate adaptive camera sampling techniques for visual-fatigue monitoring on resource-constrained mobile devices.
+
+The current implementation highlights a trade-off between continuous visual monitoring, computational overhead, battery consumption, and privacy. The proposed research will investigate the following areas:
+
+- **⚡ 1. Baseline Energy Profiling:** Measure camera and processing energy consumption under different monitoring conditions to establish a baseline.
+- **👁️ 2. Improved Blink-Event Detection:** Investigate Eye Aspect Ratio (EAR) and temporal eye-state analysis to improve blink-event identification compared with simple frame-level probability thresholds.
+- **🎛️ 3. Adaptive Camera Sampling:** Explore an adaptive sampling mechanism that adjusts camera processing frequency according to detected visual-behaviour patterns rather than continuously processing every frame.
+- **🛡️ 4. On-Device Processing & Privacy:** Investigate lightweight computer vision techniques that can operate locally, minimizing unnecessary data transmission and improving privacy.
+- **📊 5. Performance Evaluation:** Evaluate the proposed approach using measurable indicators, including:
+  - Blink-event detection performance
+  - Camera processing frequency
+  - CPU and memory utilization
+  - Battery and energy consumption
+  - Monitoring responsiveness
+  - Privacy and data-minimization considerations
+
+> ℹ️ *Note: These research objectives are proposed extensions and are not claimed as completed features of the current CareCircle implementation.*
+
+---
+
+## 🎓 10. Academic Background
+
+- **Project Type:** Final Year Project (FYP)  
+- **Degree:** Bachelor of Science in Computer Science  
+- **Institution:** COMSATS University Islamabad, Attock Campus  
+- **Academic Period:** 2022–2026  
+- **Final Project Grade:** A
+
+### 👥 Authors & Contributions
+
+**👨‍💻 Muhammad Faizan — Project Initiator & Developer**
+- Original project idea and proposal.
+- Project initiation and system concept.
+- Development and implementation.
+- Continued research direction and project documentation.
+- 🔗 GitHub: [@faizan1a](https://github.com/faizan1a)
+
+**👨‍💻 Haroon Shoaib — Co-Developer**
+- Collaborative system development.
+- Implementation and development contributions.
+
+**👩‍🏫 Project Supervisor**
+- **Ms. Faiza Khan** — Lecturer, Department of Computer Science, COMSATS University Islamabad, Attock Campus.
+
+---
+
+## 💡 11. Research Interests
+
+This project has strengthened my interest in:
+
+- 🤖 Artificial Intelligence and Computer Vision
+- 📱 Edge AI and On-Device Machine Learning
+- 🔋 Energy-Efficient Computing
+- 🤝 Human-Computer Interaction (HCI)
+- 👁️ Digital Visual Wellbeing
+- 🔐 Privacy-Preserving Intelligent Systems
+
+---
+
+## 📜 12. License & Academic Use
+
+This repository is shared for academic, educational, and research reference purposes. No formal open-source license has been specified.
