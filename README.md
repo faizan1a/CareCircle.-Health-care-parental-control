@@ -225,7 +225,7 @@ The current implementation highlights a trade-off between continuous visual moni
   - Monitoring responsiveness
   - Privacy and data-minimization considerations
 
-> ℹ️ *Note: These research objectives are proposed extensions and are not claimed as completed features of the current CareCircle implementation.*
+> ℹ️ *Note:The above research directions represent potential extensions of the current CareCircle system and are intended to guide future investigation and development.*
 
 ---
 
