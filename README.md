@@ -1,84 +1,151 @@
-# 📱 CareCircle — On-Device Digital Wellbeing & Visual-Health Monitoring for Children
+# 🛡️ CareCircle
+### On-Device Visual Wellbeing Monitoring and Parental Supervision for Children
 
-An Android dual-application system (**Child App** + **Parent App**) built in **Kotlin**. It combines on-device face analysis, screen-time analytics, and WebRTC live screen viewing to encourage healthy screen habits and reduce visual strain in children.
+<p align="center">
+  <strong>An Android-Based Digital Wellbeing System Using Computer Vision, Real-Time Communication, and Intelligent Parental Controls</strong>
+</p>
 
-> **Final Year Project (BS Computer Science), COMSATS University Islamabad, Attock Campus — graded A.**
-> Project idea and proposal by **Muhammad Faizan** (project initiator). Developed together with co-developer Haroon Shoaib. This repository is maintained by Muhammad Faizan for his portfolio and continued research.
-> Haroon Shoaib's repository: `https://github.com/<HAROON_USERNAME>/CareCircle` *(replace with the real link)*
-
----
-
-## 📌 Project Overview
-
-Prolonged phone and tablet use can lead to digital eye strain and poor viewing habits. CareCircle goes beyond simple app-blocking by watching a few viewing-behaviour signals on the child's device and giving parents a supervision dashboard.
-
-1. **Viewing-distance and blink monitoring (`FaceDistanceService.kt`)**
-   Runs as a foreground service. The front camera (CameraX) feeds frames to **Google ML Kit Face Detection** (fast mode, face tracking and classification enabled).
-   * **Too-close warning:** the face bounding-box width (in pixels) is used as a proxy for distance. A warning fires after 3 consecutive frames in the "too close" range. This is an *uncalibrated approximation*, not a measurement in centimetres.
-   * **Blink reminder:** ML Kit's left/right *eye-open probability* is used (both below 0.4 counts as eyes closed). If no blink is seen for 15 seconds, the child sees a reminder (`BlinkEyeWarning`) and the parent gets an alert.
-   * **Stability filters:** tiny or untracked faces, "ghost" detections, and faces turned away from the screen (head Euler angles) are ignored.
-2. **Live screen supervision (`WebRTCStreamingService.kt`)**
-   Peer-to-peer **WebRTC** with Firebase signaling (`FirebaseSignalingClient.kt`) and dynamic ICE servers, so a parent can view the child's screen (`LiveScreenFragment.kt`).
-3. **Screen-time analytics and remote controls**
-   App-usage tracking (`AppUsageMonitorService.kt`), uninstall detection (`UninstallDetectService.kt`), remote lock (`ManualLockService.kt`) and app restriction (`RestrictedAppActivity.kt`).
-4. **Cloud sync and alerts**
-   Firebase Authentication, Cloud Firestore and Firebase Cloud Messaging (FCM).
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" />
+  <img src="https://img.shields.io/badge/Language-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" />
+  <img src="https://img.shields.io/badge/Computer%20Vision-Google%20ML%20Kit-FF6F00?style=for-the-badge&logo=google&logoColor=white" />
+  <img src="https://img.shields.io/badge/Communication-WebRTC-333333?style=for-the-badge&logo=webrtc&logoColor=white" />
+  <img src="https://img.shields.io/badge/Backend-Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" />
+</p>
 
 ---
 
-## ⚠️ Known Limitations
+## 📄 1. Abstract
 
-These were identified while building and testing the system and motivate follow-up research:
+CareCircle is an Android-based digital wellbeing and parental supervision system developed to address concerns associated with prolonged screen exposure and unhealthy digital habits among children.
 
-* **Continuous camera use:** the camera and face detector run continuously with no frame-rate or duty-cycle control, and energy use has not been measured.
-* **Approximate distance:** bounding-box width is not converted to real distance and varies by device and camera.
-* **Simple blink logic:** blinks are inferred from per-frame eye-open probability, not from a blink-event state machine or Eye Aspect Ratio (EAR), so counts can be inflated.
-* **Lighting and occlusion:** detection quality can drop in low light or with glasses or masks.
-* **Privacy and connectivity:** Firestore telemetry and WebRTC streaming need a network connection and raise privacy considerations.
+The system consists of two interconnected applications: a **Child Application** and a **Parent Application**. It integrates computer vision techniques for face and eye-state monitoring, application usage tracking, remote parental controls, and WebRTC-based live screen supervision.
 
-## 🔬 Planned Research Direction
+The Child Application uses **Android CameraX** and **Google ML Kit Face Detection** to analyze facial information and estimate viewing proximity through face bounding-box measurements. It also uses eye-open probability to generate blink-related reminders.
 
-Ongoing work (by Muhammad Faizan) explores **fatigue-aware adaptive camera sampling** for energy-efficient, privacy-preserving, fully on-device visual-fatigue monitoring: baseline energy profiling of this app, EAR-based blink events, and a closed-loop controller that adjusts camera sampling. *(Planned work, not part of this repository's current code.)*
+The Parent Application provides supervision capabilities, including application restrictions, remote device locking, notifications, and live screen viewing.
+
+Beyond its practical implementation, CareCircle provides a foundation for further research into energy-efficient, privacy-preserving, and adaptive computer vision systems for digital visual wellbeing.
 
 ---
 
-## 📂 Repository Structure
+## 🎯 2. Research Motivation & Problem Statement
+
+The increasing use of smartphones and tablets among children has raised concerns about prolonged screen exposure, unhealthy viewing habits, and digital eye strain.
+
+Conventional parental-control applications primarily focus on application blocking and screen-time restrictions. However, these approaches do not directly address visual-behaviour indicators such as viewing proximity and eye-blink patterns.
+
+CareCircle explores an integrated approach that combines parental supervision with camera-based visual-behaviour monitoring.
+
+> 💡 **Key Technical Challenge:** Continuous camera-based monitoring can consume additional battery power and may introduce privacy concerns. These challenges provide motivation for further research into adaptive and energy-efficient visual monitoring.
+
+---
+
+## 🏗️ 3. System Architecture
+
+CareCircle follows a dual-application architecture connected via a real-time cloud and peer-to-peer communication layer:
+
+### 👶 Child Application
+Responsible for:
+- 📷 Front-camera monitoring.
+- 📏 Face detection and viewing-proximity estimation.
+- 👁️ Eye-state analysis and blink-related reminders.
+- 📊 Application usage monitoring.
+- 📲 Live screen sharing.
+- 🔒 Receiving remote parental commands.
+
+### 👨‍👩‍👧 Parent Application
+Responsible for:
+- 📋 Parental supervision dashboard.
+- 🖥️ Live screen viewing.
+- 🔔 Monitoring alerts and notifications.
+- 🔐 Remote device locking.
+- 🚫 Restricting selected applications.
+
+### ☁️ Cloud & Communication Layer
+- **Firebase Authentication** for user authentication.
+- **Cloud Firestore** for data synchronization.
+- **Firebase Cloud Messaging (FCM)** for notifications.
+- **WebRTC** for peer-to-peer screen communication.
+- **Firebase Signaling** for WebRTC connection establishment.
+
+---
+
+## ✨ 4. Core Implemented Features
+
+### 4.1 📏 Face Detection & Viewing-Proximity Estimation
+
+- Uses **Android CameraX** to capture front-camera frames.
+- Uses **Google ML Kit Face Detection** for facial detection and tracking.
+- Estimates viewing proximity using the detected face bounding-box width.
+- Generates a warning when the face remains within a defined close-viewing range for consecutive frames.
+- Applies basic stability filtering to reduce unreliable detections.
+
+> 📝 **Technical Note:** The current implementation uses face bounding-box width as a proximity indicator. It does not provide calibrated physical distance measurements in centimetres.
+
+### 4.2 👁️ Eye-State Monitoring & Blink Reminders
+
+- Uses ML Kit left-eye and right-eye open probabilities.
+- Identifies eye-closed states using probability thresholds.
+- Generates blink-related reminders when the configured monitoring condition is met.
+- Sends relevant alerts to the parent application.
+
+> 📝 **Technical Note:** The current implementation uses eye-state probability thresholds rather than a dedicated blink-event detection model such as Eye Aspect Ratio (EAR).
+
+### 4.3 🖥️ Live Screen Supervision
+
+- Implements peer-to-peer **WebRTC** communication.
+- Uses Firebase signaling to establish communication between devices.
+- Supports dynamic ICE server configuration.
+- Enables parents to view the child's screen remotely.
+
+### 4.4 ⏱️ Screen-Time Monitoring & Parental Controls
+
+- Tracks application usage.
+- Detects application uninstall attempts.
+- Supports remote device locking.
+- Allows parents to restrict selected applications.
+
+### 4.5 🔄 Cloud Synchronization & Notifications
+
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Cloud Messaging (FCM).
+- Synchronization of relevant monitoring information and parental alerts.
+
+---
+
+## 🛠️ 5. Technology Stack
+
+| Category | Technologies |
+| :--- | :--- |
+| 💻 **Programming Language** | Kotlin |
+| 🎨 **UI Development** | XML, Material Design |
+| 📱 **Mobile Platform** | Android |
+| 📷 **Camera Framework** | Android CameraX |
+| 🧠 **Computer Vision** | Google ML Kit Face Detection |
+| 👁️ **Eye-State Analysis** | ML Kit Classification |
+| 🌐 **Real-Time Communication** | WebRTC |
+| 🔌 **Networking** | Retrofit |
+| 🔐 **Authentication** | Firebase Authentication |
+| 🗄️ **Cloud Database** | Cloud Firestore |
+| 🔔 **Notifications** | Firebase Cloud Messaging (FCM) |
+| ⚙️ **Build System** | Gradle, Kotlin DSL |
+| 🛠️ **IDE** | Android Studio |
+
+---
+
+## 📁 6. Repository Structure
 
 ```text
 CareCircle/
-├── java/com/example/
-│   ├── carecirclechildapp/    # Face/blink monitoring, usage monitoring, WebRTC sender
-│   └── carecircleparentapp/   # Dashboard, live screen viewer, remote control
-├── res/                       # XML layouts, drawables, themes
-├── AndroidManifest.xml        # Permissions and service declarations
+├── java/
+│   └── com/example/
+│       ├── carecirclechildapp/     # 👶 Child monitoring & WebRTC sender
+│       └── carecircleparentapp/    # 👨‍👩‍👧 Parent dashboard & remote controls
+├── res/
+├── AndroidManifest.xml
+├── .gitignore
 ├── build.gradle.kts
+├── settings.gradle.kts
 └── README.md
-```
-
-## 🛠 Tech Stack
-
-* **Language:** Kotlin, XML (Material Design)
-* **Vision and camera:** Google ML Kit (Face Detection), Android CameraX
-* **Streaming:** WebRTC, Retrofit (dynamic ICE server API)
-* **Backend:** Firebase Authentication, Cloud Firestore, Firebase Cloud Messaging
-
-## 🚀 Setup
-
-> `google-services.json` and `local.properties` are intentionally excluded for security.
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/<YOUR_USERNAME>/CareCircle.git
-   ```
-2. Create a Firebase project and register two Android apps: `com.example.carecirclechildapp` and `com.example.carecircleparentapp`.
-3. Enable **Authentication**, **Cloud Firestore** and **Cloud Messaging**.
-4. Download each app's `google-services.json` into its `app/` folder.
-5. Open each app in Android Studio, sync Gradle, and run on Android 10 (API 29) or newer.
-
----
-
-## 👥 Authors & Supervision
-
-* **Muhammad Faizan** — Project Initiator & Developer (idea, proposal, development), BS Computer Science, COMSATS University Islamabad, Attock Campus (2022–2026) · [GitHub](https://github.com/<YOUR_USERNAME>) · [LinkedIn](https://linkedin.com/in/<YOUR_PROFILE>)
-* **Haroon Shoaib** — Co-developer, BS Computer Science, COMSATS University Islamabad, Attock Campus (2022–2026) · [GitHub](https://github.com/<HAROON_USERNAME>)
-* **Supervisor:** Ms. Faiza Khan, Lecturer, Department of Computer Science, COMSATS University Islamabad, Attock Campus
