@@ -115,6 +115,21 @@ Responsible for:
 
 ---
 
+## 🎬 Project Demonstration
+
+Watch the video demonstration of **CareCircle** showcasing the dual-device Parent and Child interface, remote controls, and implemented functionalities:
+
+- 🔒 Remote lock and unlock of the child device from the parent app
+- 🚫 App restrictions and blocking (such as Zapya and Facebook)
+- 👁️ Blink reminders ("Remember To Blink") and usage/alerts tracking
+- 🖥️ Real-time screen viewing and supervision flow
+
+[![Watch CareCircle Project Demo on YouTube](https://img.shields.io/badge/YouTube-Watch%20Project%20Demo-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com/shorts/d5TSO31RU8M)
+
+> 🔗 **Direct Link:** [CareCircle Project Demo on YouTube Shorts](https://youtube.com/shorts/d5TSO31RU8M)
+
+---
+
 ## 🛠️ 5. Technology Stack
 
 | Category | Technologies |
