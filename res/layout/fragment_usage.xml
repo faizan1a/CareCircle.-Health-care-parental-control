@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/padding_large"
+        android:orientation="vertical">
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/app_usage"
+            android:textSize="@dimen/text_title_large"
+            android:fontFamily="@font/public_sans_bold"
+            android:textColor="@color/textPrimary"
+            android:gravity="center"
+            android:layout_marginBottom="@dimen/margin_large" />
+
+        <!-- Daily App Usage Label -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/today_s_usage_time"
+            android:textSize="@dimen/text_body"
+            android:fontFamily="@font/public_sans_medium"
+            android:textColor="@color/textPrimary"
+            android:layout_marginBottom="@dimen/margin_small" />
+
+        <!-- Daily App Usage Time -->
+        <TextView
+            android:id="@+id/dailyTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/_0h_0m"
+            android:textSize="@dimen/text_title_large"
+            android:fontFamily="@font/public_sans_bold"
+            android:textColor="@color/black" />
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@android:color/darker_gray"
+            android:layout_marginVertical="@dimen/margin_large" />
+
+        <!-- App Details Heading -->
+     <LinearLayout
+         android:id="@+id/contentLayout"
+         android:layout_width="match_parent"
+         android:layout_height="wrap_content"
+         android:orientation="vertical"
+
+         >
+         <TextView
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:text="@string/app_details"
+             android:textSize="@dimen/text_body"
+             android:fontFamily="@font/public_sans_bold"
+             android:textColor="@color/textPrimary"
+             android:layout_marginBottom="@dimen/margin_medium" />
+
+         <!-- Row 1: Fun & Games -->
+         <LinearLayout
+             android:layout_width="match_parent"
+             android:layout_height="wrap_content"
+             android:orientation="horizontal"
+             android:gravity="center_vertical"
+             android:layout_marginBottom="@dimen/margin_medium">
+
+             <ImageView
+                 android:layout_width="24dp"
+                 android:layout_height="24dp"
+                 android:src="@drawable/games"
+                 android:layout_marginEnd="@dimen/margin_medium" />
+
+             <TextView
+                 android:id="@+id/topMostApp"
+                 android:layout_width="0dp"
+                 android:layout_height="wrap_content"
+                 android:layout_weight="1"
+                 android:text="@string/fun_games"
+                 android:textSize="@dimen/text_body"
+                 android:fontFamily="@font/public_sans_medium"
+                 android:textColor="@color/textPrimary" />
+
+             <TextView
+
+                 android:id="@+id/topMostTime"
+                 android:layout_width="wrap_content"
+                 android:layout_height="wrap_content"
+                 android:text="1h 30m"
+                 android:textSize="@dimen/text_body"
+                 android:fontFamily="@font/public_sans_bold"
+                 android:textColor="@color/textSecondary" />
+         </LinearLayout>
+
+         <!-- Row 2: Social Media -->
+         <LinearLayout
+             android:layout_width="match_parent"
+             android:layout_height="wrap_content"
+             android:orientation="horizontal"
+             android:gravity="center_vertical"
+             android:layout_marginBottom="@dimen/margin_medium">
+
+             <ImageView
+                 android:layout_width="24dp"
+                 android:layout_height="24dp"
+                 android:src="@drawable/social_media"
+                 android:layout_marginEnd="@dimen/margin_medium" />
+
+             <TextView
+
+                 android:id="@+id/secTopMostApp"
+                 android:layout_width="0dp"
+                 android:layout_height="wrap_content"
+                 android:layout_weight="1"
+                 android:text="@string/social_media"
+                 android:textSize="@dimen/text_body"
+                 android:fontFamily="@font/public_sans_medium"
+                 android:textColor="@color/textPrimary" />
+
+             <TextView
+                 android:id="@+id/secTopMostTime"
+                 android:layout_width="wrap_content"
+                 android:layout_height="wrap_content"
+                 android:text="45m"
+                 android:textSize="@dimen/text_body"
+                 android:fontFamily="@font/public_sans_bold"
+                 android:textColor="@color/textSecondary" />
+         </LinearLayout>
+
+         <!-- Row 3: Learning Apps -->
+         <LinearLayout
+             android:layout_width="match_parent"
+             android:layout_height="wrap_content"
+             android:orientation="horizontal"
+             android:gravity="center_vertical"
+             android:layout_marginBottom="@dimen/margin_medium">
+
+             <ImageView
+                 android:layout_width="24dp"
+                 android:layout_height="24dp"
+                 android:src="@drawable/learning"
+                 android:layout_marginEnd="@dimen/margin_medium" />
+
+             <TextView
+                 android:id="@+id/thirdTopMostApp"
+                 android:layout_width="0dp"
+                 android:layout_height="wrap_content"
+                 android:layout_weight="1"
+                 android:text="@string/learning_apps"
+                 android:textSize="@dimen/text_body"
+                 android:fontFamily="@font/public_sans_medium"
+                 android:textColor="@color/textPrimary" />
+
+             <TextView
+                 android:id="@+id/thirdTopMostTime"
+                 android:layout_width="wrap_content"
+                 android:layout_height="wrap_content"
+                 android:text="1h"
+                 android:textSize="@dimen/text_body"
+                 android:fontFamily="@font/public_sans_bold"
+                 android:textColor="@color/textSecondary" />
+         </LinearLayout>
+
+         <!-- Row 4: Other Apps -->
+         <LinearLayout
+             android:layout_width="match_parent"
+             android:layout_height="wrap_content"
+             android:orientation="horizontal"
+             android:gravity="center_vertical">
+
+             <ImageView
+                 android:layout_width="24dp"
+                 android:layout_height="24dp"
+                 android:src="@drawable/other"
+                 android:layout_marginEnd="@dimen/margin_medium" />
+
+             <TextView
+                 android:id="@+id/fourthTopMostApp"
+                 android:layout_width="0dp"
+                 android:layout_height="wrap_content"
+                 android:layout_weight="1"
+                 android:text="@string/other_apps"
+                 android:textSize="@dimen/text_body"
+                 android:fontFamily="@font/public_sans_medium"
+                 android:textColor="@color/textPrimary" />
+
+             <TextView
+                 android:id="@+id/fourthTopMostTime"
+                 android:layout_width="wrap_content"
+                 android:layout_height="wrap_content"
+                 android:text="1h"
+                 android:textSize="@dimen/text_body"
+                 android:fontFamily="@font/public_sans_bold"
+                 android:textColor="@color/textSecondary" />
+         </LinearLayout>
+     </LinearLayout>
+      <ProgressBar
+          android:id="@+id/progressBar"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_gravity="center"
+          android:visibility="gone"/>
+
+    </LinearLayout>
+</ScrollView>

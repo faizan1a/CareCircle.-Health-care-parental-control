@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:fillViewport="true"
+    android:background="@color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/padding_medium">
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_small"
+            android:fontFamily="@font/public_sans_bold"
+            android:layout_marginBottom="@dimen/margin_medium"
+            android:text="@string/device_settings"
+            android:textAlignment="center"
+            android:textColor="@color/textPrimary"
+            android:textSize="@dimen/text_title_large" />
+
+        <!-- Select Child -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/margin_small"
+            android:fontFamily="@font/public_sans_bold"
+            android:text="@string/select_child"
+            android:textColor="@color/textPrimary"
+            android:textSize="@dimen/text_title" />
+        <TextView
+            android:id="@+id/selectedChild"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/margin_medium"
+            android:fontFamily="@font/public_sans_medium"
+            android:text="@string/screen_time"
+            android:textColor="@color/textPrimary"
+            android:textSize="@dimen/text_medium" />
+
+        <!-- Screen Time Section -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/margin_small"
+            android:fontFamily="@font/public_sans_bold"
+            android:text="@string/screen_time"
+            android:textColor="@color/textPrimary"
+            android:textSize="@dimen/text_title" />
+
+        <!-- Schedule (Clickable) -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/allowed_usage_schedule"
+            android:fontFamily="@font/public_sans_medium"
+            android:textColor="@color/textPrimary" />
+
+        <TextView
+            android:id="@+id/tvSchedule"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:drawable/edit_text"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_marginTop="@dimen/margin_small"
+            android:text=""
+            android:textSize="@dimen/text_body" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/lockButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_small"
+            android:text="@string/lock_now"
+            android:textColor="@android:color/white"
+            android:backgroundTint="@color/buttonColor"
+            android:elevation="8dp"
+            app:cornerRadius="@dimen/button_radius"
+            android:textSize="@dimen/text_button"
+            android:fontFamily="@font/public_sans_medium" />
+
+
+        <!-- App Restrictions -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/public_sans_bold"
+            android:text="@string/alerts"
+            android:textColor="@color/textPrimary"
+            android:textSize="@dimen/text_title" />
+
+        <!-- Manage Apps (Clickable) -->
+        <LinearLayout
+            android:id="@+id/manageAppsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:orientation="vertical">
+
+            <Switch
+                android:id="@+id/switchRestrictedApp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/restrcited_apps"
+                android:layout_marginTop="@dimen/margin_small"
+                android:fontFamily="@font/public_sans_medium"
+                android:textSize="@dimen/text_small"
+                android:checked="true"
+                tools:ignore="UseSwitchCompatOrMaterialXml" />
+
+            <Switch
+                android:id="@+id/switchEyeStrain"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/text_small"
+                android:layout_marginTop="@dimen/margin_small"
+                android:checked="true"
+                android:fontFamily="@font/public_sans_medium"
+                android:text="@string/eye_strain_alert"
+                tools:ignore="UseSwitchCompatOrMaterialXml" />
+
+            <Switch
+                android:id="@+id/switchFaceDistance"
+                android:layout_width="match_parent"
+                android:layout_marginTop="4dp"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/text_small"
+                android:checked="true"
+                android:fontFamily="@font/public_sans_medium"
+                android:text="@string/face_distance_alert"
+                tools:ignore="UseSwitchCompatOrMaterialXml" />
+
+            <!-- Installed Apps -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/installed_apps"
+                android:fontFamily="@font/public_sans_bold"
+                android:layout_marginTop="@dimen/margin_small"
+                android:textColor="@color/textPrimary"
+                android:textSize="@dimen/text_title" />
+
+
+            <!-- ProgressBar for installed apps -->
+            <ProgressBar
+                android:id="@+id/installed_apps_progress_bar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:visibility="gone"
+                android:layout_marginTop="@dimen/margin_small" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/childAppsRv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_small"/>
+
+            <!-- Save Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/saveChangesButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_medium"
+                android:text="@string/save_changes"
+                android:textColor="@android:color/white"
+                android:backgroundTint="@color/buttonColor"
+                android:elevation="8dp"
+                app:cornerRadius="@dimen/button_radius"
+                android:textSize="@dimen/text_button"
+                android:fontFamily="@font/public_sans_medium" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

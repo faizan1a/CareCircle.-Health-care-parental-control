@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    tools:context=".Activities.RestrictedAppActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="@dimen/padding_large">
+
+        <!-- Heading -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_blocked"
+            android:fontFamily="@font/public_sans_bold"
+            android:textColor="@color/black"
+            android:textSize="@dimen/text_title_large"
+            android:textAlignment="center"
+            android:layout_marginTop="@dimen/margin_medium"
+            android:layout_marginBottom="@dimen/margin_small" />
+
+        <!-- Placeholder image -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:src="@drawable/access_denied"
+            android:layout_marginTop="@dimen/margin_medium"
+            android:layout_marginBottom="32dp"
+            android:adjustViewBounds="true"
+            android:scaleType="fitCenter" />
+
+        <!-- App name restricted -->
+        <TextView
+            android:id="@+id/restrictedAppName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/this_app_is_restricted"
+            android:textSize="@dimen/text_title"
+            android:fontFamily="@font/public_sans_bold"
+            android:textColor="@android:color/black"
+            android:layout_marginBottom="@dimen/margin_medium"
+            android:textAlignment="center" />
+
+        <!-- First line of message -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/public_sans_medium"
+            android:text="@string/your_parent_has_blocked_access_to_this_app"
+            android:textSize="@dimen/text_body"
+            android:textColor="@android:color/black"
+            android:layout_marginBottom="@dimen/margin_small"
+            android:textAlignment="center" />
+
+        <!-- Second line of message -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/please_ask_them_if_you_need_to_use_it"
+            android:fontFamily="@font/public_sans_medium"
+            android:textSize="@dimen/text_button"
+            android:textColor="@android:color/black"
+            android:layout_marginBottom="32dp"
+            android:textAlignment="center" />
+
+        <!-- Okay button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/okButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/okay"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/text_button"
+            android:textAllCaps="false"
+            android:fontFamily="@font/public_sans_bold"
+            app:cornerRadius="@dimen/button_radius"
+            android:backgroundTint="@color/buttonColor"
+            android:layout_marginTop="@dimen/margin_medium" />
+
+    </LinearLayout>
+</ScrollView>

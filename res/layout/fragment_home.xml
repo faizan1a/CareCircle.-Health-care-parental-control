@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/child_home"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:paddingBottom="@dimen/padding_medium">
+
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/imageView2"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="32dp"
+        android:contentDescription="@string/posture_icon"
+        android:scaleType="centerCrop"
+        android:src="@drawable/logo"
+        app:civ_border_width="1dp"
+        app:civ_border_color="@color/gray_light"
+        app:layout_constraintEnd_toEndOf="@+id/titleHome"
+        app:layout_constraintStart_toStartOf="@+id/titleHome"
+        app:layout_constraintTop_toBottomOf="@+id/titleHome" />
+
+    <!-- Home Title -->
+    <TextView
+        android:id="@+id/titleHome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_large"
+        android:fontFamily="@font/public_sans_bold"
+        android:text="@string/home"
+        android:textColor="@color/textPrimary"
+        android:textSize="@dimen/text_title_large"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Child Name -->
+    <TextView
+        android:id="@+id/childName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/public_sans_medium"
+        android:text=""
+        android:textColor="@color/textPrimary"
+        android:textSize="@dimen/text_title"
+        android:layout_marginTop="@dimen/margin_medium"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imageView2" />
+
+    <!-- Screen Time Section -->
+    <LinearLayout
+        android:id="@+id/screenTimeCard"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_medium"
+        android:layout_marginTop="@dimen/margin_large"
+        android:layout_marginEnd="@dimen/margin_medium"
+        android:background="@drawable/card_background"
+        android:elevation="8dp"
+        android:orientation="vertical"
+        android:padding="@dimen/padding_medium"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/childName">
+
+        <TextView
+            android:id="@+id/allowedUsage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/public_sans_medium"
+            android:text="@string/you_can_use_between"
+            android:textColor="@color/textPrimary"
+            android:textSize="@dimen/text_body" />
+
+        <TextView
+            android:id="@+id/allowedUsageTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_small"
+            android:fontFamily="@font/public_sans_bold"
+            android:text="@string/_0h_00m"
+            android:textColor="@color/black"
+            android:textSize="@dimen/text_title_large" />
+    </LinearLayout>
+
+    <!-- Motivations Title -->
+    <TextView
+        android:id="@+id/motivationTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_large"
+        android:fontFamily="@font/public_sans_bold"
+        android:text="@string/tips"
+        android:textColor="@color/textPrimary"
+        android:textSize="@dimen/text_title"
+        app:layout_constraintEnd_toEndOf="@+id/screenTimeCard"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="@+id/screenTimeCard"
+        app:layout_constraintTop_toBottomOf="@id/screenTimeCard" />
+
+    <!-- Motivation Messages -->
+    <LinearLayout
+        android:id="@+id/motivationContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_medium"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="@+id/screenTimeCard"
+        app:layout_constraintStart_toStartOf="@+id/motivationTitle"
+        app:layout_constraintTop_toBottomOf="@id/motivationTitle">
+
+        <TextView
+            android:id="@+id/motivation1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/margin_small"
+            android:fontFamily="@font/public_sans_medium"
+            android:text="@string/remember_to_blink_often_to_protect_your_eyes"
+            android:textColor="@color/textSecondary"
+            android:textSize="@dimen/text_medium" />
+
+        <TextView
+            android:id="@+id/motivation2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/margin_small"
+            android:fontFamily="@font/public_sans_medium"
+            android:text="@string/don_t_stay_too_close_to_the_screen"
+            android:textColor="@color/textSecondary"
+            android:textSize="@dimen/text_medium" />
+
+        <TextView
+            android:id="@+id/motivation4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/margin_small"
+            android:fontFamily="@font/public_sans_medium"
+            android:text="@string/take_breaks_regularly"
+            android:textColor="@color/textSecondary"
+            android:textSize="@dimen/text_medium" />
+
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/public_sans_medium"
+        android:text="@string/you_are_being_monitored_by_parentname"
+        android:textAlignment="center"
+        android:textColor="@color/textSecondary"
+        android:textSize="@dimen/text_medium"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/parentName"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/motivationContainer" />
+
+    <TextView
+        android:id="@+id/parentName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:fontFamily="@font/public_sans_medium"
+        android:text="@string/dashes"
+        android:textColor="@color/textSecondary"
+        android:textSize="@dimen/text_medium"
+        app:layout_constraintBottom_toBottomOf="@+id/textView"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/textView"
+        app:layout_constraintTop_toTopOf="@+id/textView" />
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
